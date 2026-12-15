@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-3020
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.rollingstockmanufacturing.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-3020")
+  (:iri-base "https://itonami.cloud/ns/rolling-stock-manufacturing#")
+
+  (class :rolling-stock-manufacturing/DesignAuthorityRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:rolling-stock-manufacturing/DomainGovernedArtifact])
+    (:primary-key :rolling-stock-manufacturing/entityId)
+    (:required [:rolling-stock-manufacturing/entityId :rolling-stock-manufacturing/approvalScopeCode :rolling-stock-manufacturing/issuingBody :rolling-stock-manufacturing/issueDate :rolling-stock-manufacturing/validUntil :rolling-stock-manufacturing/active])
+    (:invariant "A DesignAuthorityRecord must be linked to at least one active TypeApprovalScope before any FabricationWorkOrder referencing that authority c")
+    (:meaning "governor"))
+
+  (class :rolling-stock-manufacturing/FabricationWorkOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:rolling-stock-manufacturing/DomainGovernedArtifact])
+    (:primary-key :rolling-stock-manufacturing/entityId)
+    (:required [:rolling-stock-manufacturing/entityId :rolling-stock-manufacturing/productFamily :rolling-stock-manufacturing/subAssemblyCode :rolling-stock-manufacturing/roboticsStationId :rolling-stock-manufacturing/scheduledStart :rolling-stock-manufacturing/scheduledEnd :rolling-stock-manufacturing/completed])
+    (:invariant "A FabricationWorkOrder cannot be marked completed unless its parent ProductionBatch has a governing DesignAuthorityRecord with active=true.")
+    (:meaning "governor"))
+
+  (class :rolling-stock-manufacturing/InspectionResult
+    (:extends [:kotoba/Resource])
+    (:implements [:rolling-stock-manufacturing/DomainGovernedArtifact])
+    (:primary-key :rolling-stock-manufacturing/entityId)
+    (:required [:rolling-stock-manufacturing/entityId :rolling-stock-manufacturing/unitSerialNumber :rolling-stock-manufacturing/inspectionType :rolling-stock-manufacturing/inspectorId :rolling-stock-manufacturing/inspectionDate :rolling-stock-manufacturing/pass :rolling-stock-manufacturing/defectCount])
+    (:invariant "A ProductionBatch cannot be closed unless every linked InspectionResult has pass=true or a documented waiver recorded in the AuditLedgerEntr")
+    (:meaning "governor"))
+
+  (class :rolling-stock-manufacturing/ProductionBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:rolling-stock-manufacturing/DomainGovernedArtifact])
+    (:primary-key :rolling-stock-manufacturing/entityId)
+    (:required [:rolling-stock-manufacturing/entityId :rolling-stock-manufacturing/batchCode :rolling-stock-manufacturing/unitCount :rolling-stock-manufacturing/startedAt :rolling-stock-manufacturing/finishedAt :rolling-stock-manufacturing/yieldRate])
+    (:invariant "An AuditLedgerEntry with immutable=true must never be modified or deleted; only new entries may be appended.")
+    (:meaning "governor"))
+
+  (class :rolling-stock-manufacturing/TypeApprovalScope
+    (:extends [:kotoba/Resource])
+    (:implements [:rolling-stock-manufacturing/DomainGovernedArtifact])
+    (:primary-key :rolling-stock-manufacturing/entityId)
+    (:required [:rolling-stock-manufacturing/entityId :rolling-stock-manufacturing/tsiReference :rolling-stock-manufacturing/vehicleCategory :rolling-stock-manufacturing/maxAxleLoadTonnes :rolling-stock-manufacturing/certifiedAt :rolling-stock-manufacturing/revocationReason])
+    (:invariant "No FabricationWorkOrder may be issued under a DesignAuthorityRecord whose governing TypeApprovalScope has validUntil < current timestamp.")
+    (:meaning "governor"))
+
+  (class :rolling-stock-manufacturing/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:rolling-stock-manufacturing/DomainGovernedArtifact])
+    (:primary-key :rolling-stock-manufacturing/entityId)
+    (:required [:rolling-stock-manufacturing/entityId :rolling-stock-manufacturing/eventCode :rolling-stock-manufacturing/actorId :rolling-stock-manufacturing/occurredAt :rolling-stock-manufacturing/payloadHash :rolling-stock-manufacturing/immutable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An append-only audit ledger entry recording a governance decision or state transition in the manufacturing pipeline."))
+
+  (relation :rolling-stock-manufacturing/designAuthorityCoversBatch
+    (:from :rolling-stock-manufacturing/DesignAuthorityRecord)
+    (:to :rolling-stock-manufacturing/ProductionBatch)
+    (:foreign-key :rolling-stock-manufacturing/entityId))
+
+  (relation :rolling-stock-manufacturing/typeApprovalScopeAuthorizesDesign
+    (:from :rolling-stock-manufacturing/TypeApprovalScope)
+    (:to :rolling-stock-manufacturing/DesignAuthorityRecord)
+    (:foreign-key :rolling-stock-manufacturing/entityId))
+
+  (relation :rolling-stock-manufacturing/fabricationOrderProducesBatch
+    (:from :rolling-stock-manufacturing/FabricationWorkOrder)
+    (:to :rolling-stock-manufacturing/ProductionBatch)
+    (:foreign-key :rolling-stock-manufacturing/entityId))
+
+  (relation :rolling-stock-manufacturing/inspectionVerifiesUnit
+    (:from :rolling-stock-manufacturing/FabricationWorkOrder)
+    (:to :rolling-stock-manufacturing/InspectionResult)
+    (:foreign-key :rolling-stock-manufacturing/entityId))
+
+  (relation :rolling-stock-manufacturing/auditEntryRecordsTransition
+    (:from :rolling-stock-manufacturing/ProductionBatch)
+    (:to :rolling-stock-manufacturing/AuditLedgerEntry)
+    (:foreign-key :rolling-stock-manufacturing/entityId))
+
+  (action :rolling-stock-manufacturing/grant-design-authority
+    (:target :rolling-stock-manufacturing/DesignAuthorityRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or renew a design-authority record for a rolling-stock product family under a notified body."))
+
+  (action :rolling-stock-manufacturing/issue-fabrication-order
+    (:target :rolling-stock-manufacturing/FabricationWorkOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Open a new robotics-assisted fabrication work order for a sub-assembly within a production batch."))
+
+  (action :rolling-stock-manufacturing/record-inspection-outcome
+    (:target :rolling-stock-manufacturing/InspectionResult)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log the result of a quality inspection (visual, NDT, dimensional) against a fabricated unit."))
+
+  (action :rolling-stock-manufacturing/close-production-batch
+    (:target :rolling-stock-manufacturing/ProductionBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalize a production batch, computing yield rate and triggering audit-ledger recording."))
+
+  (action :rolling-stock-manufacturing/certify-type-approval-scope
+    (:target :rolling-stock-manufacturing/TypeApprovalScope)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register or renew an EU TSI type-approval scope authorizing a vehicle category for mainline operation."))
+
+  (action :rolling-stock-manufacturing/append-audit-entry
+    (:target :rolling-stock-manufacturing/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append a tamper-evident entry to the immutable audit ledger for a governance state transition."))
+
+)
