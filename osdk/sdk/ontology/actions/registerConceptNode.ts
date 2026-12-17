@@ -8,14 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace issueFabricationOrder {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    completed: {
-      displayName: 'Completed';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -29,12 +47,6 @@ export namespace issueFabricationOrder {
       nullable: false;
       type: 'boolean';
     };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,34 +59,34 @@ export namespace issueFabricationOrder {
       nullable: false;
       type: 'string';
     };
-    productFamily: {
-      displayName: 'ProductFamily';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
-    roboticsStationId: {
-      displayName: 'RoboticsStationId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    scheduledEnd: {
-      displayName: 'ScheduledEnd';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    scheduledStart: {
-      displayName: 'ScheduledStart';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    subAssemblyCode: {
-      displayName: 'SubAssemblyCode';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,30 +104,34 @@ export namespace issueFabricationOrder {
   };
 
   /**
-   * Open a new robotics-assisted fabrication work order for a sub-assembly within a production batch.
+   * Deterministically register a ISIC-3020 concept node from the official codebook.
    */
   export interface Params {
-    readonly completed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly productFamily: ActionParam.PrimitiveType<'string'>;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly roboticsStationId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly scheduledEnd?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly scheduledStart?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly subAssemblyCode: ActionParam.PrimitiveType<'string'>;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace issueFabricationOrder {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Open a new robotics-assisted fabrication work order for a sub-assembly within a production batch.
+     * Deterministically register a ISIC-3020 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: issueFabricationOrder.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<issueFabricationOrder.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Open a new robotics-assisted fabrication work order for a sub-assembly within a production batch.
+ * Deterministically register a ISIC-3020 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} [completed]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} productFamily
- * @param {ActionParam.PrimitiveType<"string">} roboticsStationId
- * @param {ActionParam.PrimitiveType<"timestamp">} [scheduledEnd]
- * @param {ActionParam.PrimitiveType<"timestamp">} [scheduledStart]
- * @param {ActionParam.PrimitiveType<"string">} subAssemblyCode
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface issueFabricationOrder extends ActionDefinition<issueFabricationOrder.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'issueFabricationOrder';
-    description: 'Open a new robotics-assisted fabrication work order for a sub-assembly within a production batch.';
-    displayName: 'Issue Fabrication Work Order';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISIC-3020 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      FabricationWorkOrder: {
+      Isic3020ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: issueFabricationOrder.ParamsDefinition;
-    rid: 'ri.action.issue-fabrication-order';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'issue-fabrication-order';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: issueFabricationOrder.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'issueFabricationOrder';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'issue-fabrication-order';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const issueFabricationOrder: issueFabricationOrder = {
-  apiName: 'issueFabricationOrder',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'issue-fabrication-order',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

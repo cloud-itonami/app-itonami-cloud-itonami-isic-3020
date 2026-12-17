@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionBatch } from './ProductionBatch.js';
-import type { InspectionResult } from './InspectionResult.js';
+import type { Isic3020ConceptNode } from './Isic3020ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FabricationWorkOrder {
+export namespace Isic3020CrosswalkEdge {
   export type PropertyKeys =
-    | 'completed'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'productFamily'
-    | 'roboticsStationId'
-    | 'scheduledEnd'
-    | 'scheduledStart'
-    | 'subAssemblyCode'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly inspectionResults: InspectionResult.ObjectSet;
-    readonly producingOrders: ProductionBatch.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic3020ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Completed'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completed: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,15 +58,15 @@ export namespace FabricationWorkOrder {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -77,33 +82,33 @@ export namespace FabricationWorkOrder {
     /**
      *   property status: active
      *
-     *   display name: 'ProductFamily'
+     *   display name: 'MappingRelation'
      */
-    readonly productFamily: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RoboticsStationId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly roboticsStationId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledEnd'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scheduledEnd: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledStart'
+     *   display name: 'TargetConceptCode'
      */
-    readonly scheduledStart: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubAssemblyCode'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly subAssemblyCode: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace FabricationWorkOrder {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FabricationWorkOrder, FabricationWorkOrder.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic3020CrosswalkEdge, Isic3020CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FabricationWorkOrder.Props = keyof FabricationWorkOrder.Props,
-  > = $Osdk.Instance<FabricationWorkOrder, OPTIONS, K>;
+    K extends keyof Isic3020CrosswalkEdge.Props = keyof Isic3020CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic3020CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FabricationWorkOrder.Props = keyof FabricationWorkOrder.Props,
+    K extends keyof Isic3020CrosswalkEdge.Props = keyof Isic3020CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FabricationWorkOrder extends $ObjectTypeDefinition {
+export interface Isic3020CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FabricationWorkOrder';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic3020CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FabricationWorkOrder.ObjectSet;
-    props: FabricationWorkOrder.Props;
-    linksType: FabricationWorkOrder.Links;
-    strictProps: FabricationWorkOrder.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'FabricationWorkOrder';
-    description: 'A robotics-assisted fabrication work order for a specific locomotive or wagon sub-assembly.';
-    displayName: 'Fabrication Work Order';
+    objectSet: Isic3020CrosswalkEdge.ObjectSet;
+    props: Isic3020CrosswalkEdge.Props;
+    linksType: Isic3020CrosswalkEdge.Links;
+    strictProps: Isic3020CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic3020CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-3020 concepts to external registries.';
+    displayName: 'ISIC-3020 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,30 @@ export interface FabricationWorkOrder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      inspectionResults: $ObjectMetadata.Link<InspectionResult, true>;
-      producingOrders: $ObjectMetadata.Link<ProductionBatch, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic3020ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Completed'
+       *   display name: 'CanonicalTargetId'
        */
-      completed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,15 +193,15 @@ export interface FabricationWorkOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +217,33 @@ export interface FabricationWorkOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProductFamily'
+       *   display name: 'MappingRelation'
        */
-      productFamily: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RoboticsStationId'
+       *   display name: 'OntologyVerificationState'
        */
-      roboticsStationId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledEnd'
+       *   display name: 'RepositoryAnchorId'
        */
-      scheduledEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledStart'
+       *   display name: 'TargetConceptCode'
        */
-      scheduledStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubAssemblyCode'
+       *   display name: 'TargetSchemeCode'
        */
-      subAssemblyCode: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface FabricationWorkOrder extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.FabricationWorkOrder';
+    rid: 'ri.Isic3020CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FabricationWorkOrder = {
+export const Isic3020CrosswalkEdge = {
   type: 'object',
-  apiName: 'FabricationWorkOrder',
+  apiName: 'Isic3020CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FabricationWorkOrder',
+    rid: 'ri.Isic3020CrosswalkEdge',
   },
-} satisfies FabricationWorkOrder & { internalDoNotUseMetadata: { rid: string } } as FabricationWorkOrder;
+} satisfies Isic3020CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic3020CrosswalkEdge;

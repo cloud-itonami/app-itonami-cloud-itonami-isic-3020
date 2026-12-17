@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionBatch } from './ProductionBatch.js';
-import type { TypeApprovalScope } from './TypeApprovalScope.js';
+import type { Isic3020SchemeEntry } from './Isic3020SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,39 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace DesignAuthorityRecord {
+export namespace Isic3020Receipt {
   export type PropertyKeys =
-    | 'active'
-    | 'approvalScopeCode'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'issueDate'
-    | 'issuingBody'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'validUntil';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly authorizedDesign: $SingleLinkAccessor<TypeApprovalScope>;
-    readonly coveredBatches: ProductionBatch.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic3020SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Active'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly active: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ApprovalScopeCode'
-     */
-    readonly approvalScopeCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,12 +58,6 @@ export namespace DesignAuthorityRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -82,15 +70,39 @@ export namespace DesignAuthorityRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IssueDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly issueDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssuingBody'
+     *   display name: 'ReceiptId'
      */
-    readonly issuingBody: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -106,41 +118,41 @@ export namespace DesignAuthorityRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ValidUntil'
+     *   display name: 'VerifiedAt'
      */
-    readonly validUntil: $PropType['timestamp'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<DesignAuthorityRecord, DesignAuthorityRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic3020Receipt, Isic3020Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DesignAuthorityRecord.Props = keyof DesignAuthorityRecord.Props,
-  > = $Osdk.Instance<DesignAuthorityRecord, OPTIONS, K>;
+    K extends keyof Isic3020Receipt.Props = keyof Isic3020Receipt.Props,
+  > = $Osdk.Instance<Isic3020Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DesignAuthorityRecord.Props = keyof DesignAuthorityRecord.Props,
+    K extends keyof Isic3020Receipt.Props = keyof Isic3020Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface DesignAuthorityRecord extends $ObjectTypeDefinition {
+export interface Isic3020Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'DesignAuthorityRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic3020Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: DesignAuthorityRecord.ObjectSet;
-    props: DesignAuthorityRecord.Props;
-    linksType: DesignAuthorityRecord.Links;
-    strictProps: DesignAuthorityRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'DesignAuthorityRecord';
-    description: 'A formal design-authority scope entry governing the engineering design and type-approval pathway for a rolling-stock product family.';
-    displayName: 'Design Authority Record';
+    objectSet: Isic3020Receipt.ObjectSet;
+    props: Isic3020Receipt.Props;
+    linksType: Isic3020Receipt.Links;
+    strictProps: Isic3020Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic3020Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-3020.';
+    displayName: 'ISIC-3020 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,31 +160,24 @@ export interface DesignAuthorityRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      authorizedDesign: $ObjectMetadata.Link<TypeApprovalScope, false>;
-      coveredBatches: $ObjectMetadata.Link<ProductionBatch, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic3020SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Active'
+       *   display name: 'CanonicalTargetId'
        */
-      active: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ApprovalScopeCode'
-       */
-      approvalScopeCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,12 +193,6 @@ export interface DesignAuthorityRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -206,15 +205,39 @@ export interface DesignAuthorityRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IssueDate'
+       *   display name: 'OntologyVerificationState'
        */
-      issueDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuingBody'
+       *   display name: 'ReceiptId'
        */
-      issuingBody: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,25 +253,25 @@ export interface DesignAuthorityRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ValidUntil'
+       *   display name: 'VerifiedAt'
        */
-      validUntil: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.DesignAuthorityRecord';
+    rid: 'ri.Isic3020Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const DesignAuthorityRecord = {
+export const Isic3020Receipt = {
   type: 'object',
-  apiName: 'DesignAuthorityRecord',
+  apiName: 'Isic3020Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.DesignAuthorityRecord',
+    rid: 'ri.Isic3020Receipt',
   },
-} satisfies DesignAuthorityRecord & { internalDoNotUseMetadata: { rid: string } } as DesignAuthorityRecord;
+} satisfies Isic3020Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic3020Receipt;
